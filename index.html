@@ -42,6 +42,7 @@ h1{font-size:2rem!important;margin-top:32px!important}
 header{display:contents}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+#music{margin-bottom:4px}#why{margin:0 0 16px}#cap:empty{display:none}
 </style>
 </head>
 <body>
@@ -71,7 +72,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 </div>
 
 <h2 id="music">What I’m listening to</h2>
-<p class="lead">I love music, so here’s what’s playing on my Spotify.</p>
+<p class="lead" id="why">I love music, so here’s what’s playing on my Spotify.</p>
 <div class="card">
 <div class="np" id="np">
 <div class="art"></div>
@@ -90,11 +91,11 @@ const $=id=>document.getElementById(id),f=n=>Math.floor(n/60)+":"+String(n%60).p
 let n=null,p=0;
 function draw(){const on=!!(n&&n.live&&n.isPlaying);
 $("st").textContent=!n?"Nothing yet":n.live?(on?"Listening now":"Paused"):"Last played";
-const d=(n&&n.duration)||0;$("cu").textContent=d?f(p):"";$("du").textContent=d?f(d):"";$("pg").style.width=d?Math.min(100,p/d*100)+"%":"0"}
+const d=(n&&n.duration)||0;$("cu").textContent=d?f(p):"";$("du").textContent=d?f(d):"";$("pg").parentNode.hidden=!d;$("pg").style.width=d?Math.min(100,p/d*100)+"%":"0"}
 function setTitle(){const t=$("tt");if(n&&n.url){const a=document.createElement("a");a.href=n.url;a.target="_blank";a.rel="noopener";a.textContent=n.title;t.replaceChildren(a)}else t.textContent=n?n.title:"Nothing playing"}
 function setArt(){const ok=n&&n.image&&n.image.startsWith("https://");$("np").querySelector(".art").style.backgroundImage=ok?`url("${n.image}")`:""}
 function render(x){n=x.now;p=n?n.progress:0;setTitle();setArt();$("ar").textContent=n?n.artist:"";
-$("cap").textContent="From my Spotify, updated every 15 seconds";draw()}
+$("cap").textContent="";draw()}
 async function poll(){try{const r=await fetch("/api/spotify");if(!r.ok)throw 0;render(await r.json())}catch(e){if(!n){$("tt").textContent="Spotify is unavailable";$("st").textContent="Offline";$("cap").textContent="Couldn’t reach Spotify. Trying again shortly."}}}
 let tk=null,pl=null;
 function start(){if(tk)return;
