@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b2023;--card:#252b2f;--line:#3d474c;--tx:#f4f7fa;--mut:#a3b2ba;--ac:#fdca40}
+:root{color-scheme:dark;--bg:#14181f;--card:#1c222c;--line:#303948;--tx:#eef2f8;--mut:#9daabd;--ac:#7aa7ff}
 *{box-sizing:border-box}
 :root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -37,33 +37,10 @@ h2{font-size:1.5rem;margin:72px 0 20px}h3{margin:0;font-size:1.15rem}
 footer{margin-top:72px;font-size:14px;color:var(--mut)}
 @media(max-width:600px){.it{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-:root[data-p=blue]{--bg:#14181f;--card:#1c222c;--line:#303948;--tx:#eef2f8;--mut:#9daabd;--ac:#7aa7ff}
-:root[data-p=mint]{--bg:#151918;--card:#1d2322;--line:#32403d;--tx:#eef5f2;--mut:#9bada8;--ac:#6fd6b0}
-:root[data-p=coral]{--bg:#191a22;--card:#22242f;--line:#373a4a;--tx:#f3f1f4;--mut:#aaa8b8;--ac:#ff8f7a}
-:root[data-p=lilac]{--bg:#18161f;--card:#211e2a;--line:#383347;--tx:#f2f0f7;--mut:#a9a4ba;--ac:#b9a3ff}
-:root[data-p=mono]{--bg:#161616;--card:#1f1f1f;--line:#363636;--tx:#f2f2f2;--mut:#a6a6a6;--ac:#ffffff}
-:root[data-p=gold]{--bg:#1b2023;--card:#252b2f;--line:#3d474c;--tx:#f4f7fa;--mut:#a3b2ba;--ac:#fdca40}
 header nav{justify-content:flex-start}header nav b{display:none}
-[data-l=side] main{max-width:1100px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:56px;align-content:start}
-[data-l=side] main>*{grid-column:2}
-[data-l=side] header{grid-column:1;grid-row:1/span 12;align-self:start}
-[data-l=side] header nav{flex-direction:column}[data-l=side] header nav div{flex-direction:column;gap:4px}
-[data-l=side] h1{font-size:2.4rem;margin-top:24px}
-[data-l=side] h2{margin-top:40px}[data-l=side] .it{grid-template-columns:1fr}
-@media(max-width:800px){[data-l=side] main{display:flex}}
-[data-l=compact] main{max-width:720px}
-[data-l=compact] h1{font-size:2.4rem;margin-top:32px}[data-l=compact] h2{margin:44px 0 8px;font-size:1.2rem}
-[data-l=compact] .it{display:flex;flex-direction:column-reverse;padding:14px 0}
-[data-l=compact] .proj{background:none;border-width:1px 0 0;border-radius:0;padding:14px 0}
-[data-l=compact] .grid{gap:0}
-@media(min-width:600px){[data-l=compact] .it{display:grid;grid-template-columns:1fr auto}[data-l=compact] .it>div:last-child{grid-column:1;grid-row:1}[data-l=compact] .when{grid-column:2;grid-row:1}}
-#sw{position:fixed;right:12px;bottom:12px;margin-bottom:env(safe-area-inset-bottom,0px);display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;max-width:calc(100% - 24px)}
-#sw div{display:flex;flex-wrap:wrap;gap:4px}
-#sw button{font:inherit;background:none;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
-#sw button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
 h1{font-size:2rem!important;margin-top:32px!important}
-[data-l=stacked] header,[data-l=compact] header{display:contents}
-[data-l=stacked] nav,[data-l=compact] nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0}
+header{display:contents}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 </style>
 </head>
@@ -108,12 +85,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 <p id="cap"></p>
 </div>
 </main>
-<div id="sw"><div><button data-k="p" data-val="blue">blue</button><button data-k="p" data-val="mint">mint</button><button data-k="p" data-val="coral">coral</button><button data-k="p" data-val="lilac">lilac</button><button data-k="p" data-val="mono">mono</button><button data-k="p" data-val="gold">gold</button></div><div><button data-k="l" data-val="stacked">stacked</button><button data-k="l" data-val="side">side</button><button data-k="l" data-val="compact">compact</button></div></div>
 <script>
-const q=new URLSearchParams(location.search),R=document.documentElement;
-function pick(k,val){R.dataset[k]=val;document.querySelectorAll(`#sw [data-k=${k}]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.val===val))}
-pick("p",q.get("p")||"blue");pick("l",q.get("l")||"stacked");
-document.getElementById("sw").addEventListener("click",e=>{const d=e.target.dataset;if(d.k)pick(d.k,d.val)});
 const $=id=>document.getElementById(id),f=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
 let n=null,p=0;
 function draw(){const on=!!(n&&n.live&&n.isPlaying);
