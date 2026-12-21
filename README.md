@@ -1,6 +1,6 @@
 # Logan Hoogendijk's Portfolio
 
-Personal portfolio site: **https://loganhooegndijk.com**
+Personal portfolio site: **https://loganhoogendijk.com**
 
 Static HTML/CSS/JS frontend with a small Vercel serverless function (`/api/spotify`) that powers the "now playing" widget.
 
